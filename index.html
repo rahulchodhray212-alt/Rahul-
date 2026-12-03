@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Gaming</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080b16;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+h1 {
+  color: #00eaff;
+  margin-top: 35px;
+  text-shadow: 0 0 15px #00eaff;
+}
+.panel {
+  margin: 20px;
+  padding: 20px;
+  background: #151b2d;
+  border-radius: 15px;
+}
+button {
+  background: #00d9ff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#game {
+  height: 350px;
+  margin: 15px;
+  background: #10182b;
+  border: 2px solid #00d9ff;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+#target {
+  display: none;
+  position: absolute;
+  font-size: 38px;
+  cursor: pointer;
+  user-select: none;
+}
+</style>
+</head>
+<body>
+
+<h1>🎮 RAHUL GAMING</h1>
+
+<div class="panel">
+  <h2>NEON TARGET GAME</h2>
+  <h3>Score: <span id="score">0</span></h3>
+  <h3>Time: <span id="time">30</span></h3>
+  <button onclick="startGame()">START GAME</button>
+</div>
+
+<div id="game">
+  <div id="target" onclick="hitTarget()">🎯</div>
+</div>
+
+<script>
+let score = 0;
+let time = 30;
+let timer;
+const target = document.getElementById("target");
+const game = document.getElementById("game");
+
+function moveTarget() {
+  target.style.left =
+    Math.random() * (game.clientWidth - 55) + "px";
+  target.style.top =
+    Math.random() * (game.clientHeight - 55) + "px";
+}
+
+function hitTarget() {
+  score++;
+  document.getElementById("score").textContent = score;
+  moveTarget();
+}
+
+function startGame() {
+  clearInterval(timer);
+  score = 0;
+  time = 30;
+  document.getElementById("score").textContent = score;
+  document.getElementById("time").textContent = time;
+  target.style.display = "block";
+  moveTarget();
+
+  timer = setInterval(() => {
+    time--;
+    document.getElementById("time").textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      target.style.display = "none";
+      alert("Game Over! Your Score: " + score);
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
+
